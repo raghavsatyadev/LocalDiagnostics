@@ -3,4 +3,4 @@ jdk:
 before_install:
   - chmod +x gradlew
 install:
-  - ./gradlew publishToMavenLocal --no-daemon -Pkotlin.compiler.execution.strategy=in-process -x test
+  - ./gradlew publishToMavenLocal --no-daemon -Pkotlin.compiler.execution.strategy=in-process

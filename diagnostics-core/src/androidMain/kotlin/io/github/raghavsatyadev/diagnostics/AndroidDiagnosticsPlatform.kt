@@ -41,7 +41,11 @@ class AndroidDiagnosticsPlatform(
   override fun readIsEnabled(): Boolean = prefs.getBoolean(KEY_ENABLED, false)
 
   override fun writeConsent(hasAsked: Boolean, enabled: Boolean) {
-    prefs.edit().putBoolean(KEY_HAS_ASKED, hasAsked).putBoolean(KEY_ENABLED, enabled).apply()
+    val editor = prefs.edit().putBoolean(KEY_HAS_ASKED, hasAsked).putBoolean(KEY_ENABLED, enabled)
+    if (enabled && prefs.getLong(KEY_LAST_EXIT_INFO_TS, 0L) == 0L) {
+      editor.putLong(KEY_LAST_EXIT_INFO_TS, nowMs())
+    }
+    editor.apply()
   }
 
   override fun installCrashHandler(onCrash: (summary: String, stackTrace: String) -> Unit) {
