@@ -1,0 +1,6 @@
+jdk:
+  - openjdk21
+before_install:
+  - chmod +x gradlew
+install:
+  - ./gradlew publishToMavenLocal --no-daemon -Pkotlin.compiler.execution.strategy=in-process -x test
